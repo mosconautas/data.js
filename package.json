@@ -30,8 +30,8 @@
         "typescript": "^5.1.6"
     },
     "dependencies": {
-        "@mosconautas/test": "^0.0.1-alpha.0",
+        "@mosconautas/test": "^0.0.1-alpha.1",
         "@mosconautas/text": "^0.0.1-alpha.0",
-        "@mosconautas/types": "^0.0.1-alpha.0"
+        "@mosconautas/types": "^0.0.1-alpha.1"
     }
 }
