@@ -7,7 +7,7 @@ export interface IMapperJSONConverter<T extends object, S extends object> {
 }
 
 export interface IMapperEntityConverter<T extends object, S extends object> {
-    toEntity(source: S, context?: object): T | Promise<T>;
+    toEntity(schema: S, context?: object): T | Promise<T>;
 }
 
 export interface IMapperWrapper<T extends object, S extends object> {

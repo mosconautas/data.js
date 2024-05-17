@@ -1,2 +1,2 @@
-export * from "./mapper-base";
-export * from "./mapper-wrapper-base";
+export * from "./mapper-wrapper.base";
+export * from "./mapper.base";
