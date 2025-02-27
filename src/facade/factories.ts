@@ -7,7 +7,7 @@ import { IViewModel } from "../viewmodel";
 
 export function makeMapper<T extends object = any, S extends object = any>(
     namingConverter: INamingConverter,
-    MapperBaseClass?: AbstractConstructor<MapperBase<T, S>>
+    MapperBaseClass?: AbstractConstructor<MapperBase<T, S>>,
 ) {
     if (MapperBaseClass && !MapperBase.prototype.isPrototypeOf(MapperBaseClass.prototype)) {
         throw new DomainException("data/make-mapper", "");
@@ -32,7 +32,7 @@ export function makeMapper<T extends object = any, S extends object = any>(
 
 export function makeViewModel<T extends object = any, S extends object = any>() {
     class ViewModel implements IViewModel<T, S> {
-        public toJSON(entity: T): S {
+        public toJSON(entity: T): Promise<S> {
             return entity as any;
         }
     }
@@ -42,7 +42,7 @@ export function makeViewModel<T extends object = any, S extends object = any>() 
 
 export function makeDataTransferObject<T extends object = any, S extends object = any>() {
     class DataTransferObject implements IDataTransferObject<T, S> {
-        public toDataTransferObject(data: T, context?: object): S {
+        public toDataTransferObject(data: T, context?: object): Promise<S> {
             return data as any;
         }
     }
