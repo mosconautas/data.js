@@ -12,7 +12,8 @@ export interface IMapperEntityConverter<T extends object, S extends object> {
 
 export interface IMapperWrapper<T extends object, S extends object> {
     /** @description Convert the identifier to the database format */
-    wrapIdentifier<K = keyof S>(identifier: keyof T): K;
+    wrapIdentifier(identifier: string): string;
+
     /** @description Convert the identifier to the application format */
-    unwrapIdentifier<K = keyof T>(identifier: keyof S): K;
+    unwrapIdentifier(identifier: string): string;
 }
