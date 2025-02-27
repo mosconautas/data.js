@@ -1,6 +1,11 @@
-export interface IMapper<T extends object, S extends object = any>
-    extends IMapperJSONConverter<T, S>,
-        IMapperEntityConverter<T, S> {}
+export type MapperFn<T extends object, S extends object = any> = (data: T | S, context?: object) => Promise<S | T>;
+
+export interface IMapper<T extends object, S extends object = any, J = any>
+    extends IMapperInitialize<J>, IMapperJSONConverter<T, S>, IMapperEntityConverter<T, S> {}
+
+export interface IMapperInitialize<T> {
+    initialize(params: T): void | Promise<void>;
+}
 
 export interface IMapperJSONConverter<T extends object, S extends object> {
     toJSON(entity: T, context?: object): S | Promise<S>;
@@ -12,7 +17,8 @@ export interface IMapperEntityConverter<T extends object, S extends object> {
 
 export interface IMapperWrapper<T extends object, S extends object> {
     /** @description Convert the identifier to the database format */
-    wrapIdentifier<K = keyof S>(identifier: keyof T): K;
+    wrapIdentifier(identifier: string): string;
+
     /** @description Convert the identifier to the application format */
-    unwrapIdentifier<K = keyof T>(identifier: keyof S): K;
+    unwrapIdentifier(identifier: string): string;
 }

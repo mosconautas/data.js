@@ -1,13 +1,12 @@
 import { DomainException } from "@mosconautas/error";
 import { INamingConverter } from "@mosconautas/text";
 import { AbstractConstructor } from "@mosconautas/types";
-import { MapperBase } from "../common";
-import { IDataTransferObject } from "../data-transfer-object";
-import { IViewModel } from "../viewmodel";
+import { MapperBase } from "../mapper.base";
+import { IDto, IViewModel } from "../ports";
 
 export function makeMapper<T extends object = any, S extends object = any>(
     namingConverter: INamingConverter,
-    MapperBaseClass?: AbstractConstructor<MapperBase<T, S>>
+    MapperBaseClass?: AbstractConstructor<MapperBase<T, S>>,
 ) {
     if (MapperBaseClass && !MapperBase.prototype.isPrototypeOf(MapperBaseClass.prototype)) {
         throw new DomainException("data/make-mapper", "");
@@ -32,7 +31,7 @@ export function makeMapper<T extends object = any, S extends object = any>(
 
 export function makeViewModel<T extends object = any, S extends object = any>() {
     class ViewModel implements IViewModel<T, S> {
-        public toJSON(entity: T): S {
+        public toJSON(entity: T): Promise<S> {
             return entity as any;
         }
     }
@@ -40,12 +39,12 @@ export function makeViewModel<T extends object = any, S extends object = any>() 
     return new ViewModel();
 }
 
-export function makeDataTransferObject<T extends object = any, S extends object = any>() {
-    class DataTransferObject implements IDataTransferObject<T, S> {
-        public toDataTransferObject(data: T, context?: object): S {
+export function makeDto<T extends object = any, S extends object = any>() {
+    class Dto implements IDto<T, S> {
+        public toDto(data: T, context?: object): Promise<S> {
             return data as any;
         }
     }
 
-    return new DataTransferObject();
+    return new Dto();
 }
